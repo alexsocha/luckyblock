@@ -101,7 +101,7 @@ private fun toEnchantmentType(mcType: MCEnchantmentType): EnchantmentType {
         MCEnchantmentType.DIGGER -> EnchantmentType.DIGGER
         MCEnchantmentType.FISHING_ROD -> EnchantmentType.FISHING_ROD
         MCEnchantmentType.TRIDENT -> EnchantmentType.TRIDENT
-        MCEnchantmentType.BREAKABLE -> EnchantmentType.BOW
+        MCEnchantmentType.BREAKABLE -> EnchantmentType.BREAKABLE
         MCEnchantmentType.BOW -> EnchantmentType.BOW
         MCEnchantmentType.WEARABLE -> EnchantmentType.WEARABLE
         MCEnchantmentType.CROSSBOW -> EnchantmentType.CROSSBOW

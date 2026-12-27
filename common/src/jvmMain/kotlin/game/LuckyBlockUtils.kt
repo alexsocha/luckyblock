@@ -38,7 +38,10 @@ fun onLuckyBlockBreak(
 
         // drop just the block when using silk touch
         if (player != null && JAVA_GAME_API.hasSilkTouch(player) && !removedByRedstone) {
-            val stackData = blockEntityData?.let { LuckyItemStackData.fromBlockEntityData(blockEntityData).toAttr() }
+            // no data for normal blocks so they stack
+            val stackData = blockEntityData
+                ?.takeIf { it.luck != 0 || it.customDrops != null }
+                ?.let { LuckyItemStackData.fromBlockEntityData(it).toAttr() }
             GAME_API.dropItem(
                 world = world,
                 pos = vecPos,
