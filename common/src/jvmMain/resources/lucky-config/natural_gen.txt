@@ -8,7 +8,7 @@ group(type=structure,ID=gen_acropolis;type=block,ID=lucky:lucky_block,posY=#bPos
 
 / ==== unlucky ruins ====
 / bottom layer
-group(type=block,ID=stone_bricks,posY=#bPosY-1,posOffset=#circleOffset(#rand(0,3)),damage=#rand(0,2),amount=#rand(20,30); \
+group(type=block,ID=#randList(stone_bricks,mossy_stone_bricks,cracked_stone_bricks),posY=#bPosY-1,posOffset=#circleOffset(#rand(0,3)),amount=#rand(20,30); \
 type=block,ID=netherrack,posY=#bPosY-1,posOffset=#circleOffset(#rand(0,3)),amount=#rand(20,30); \
 type=block,ID=obsidian,posY=#bPosY-1,posOffset=#circleOffset(#rand(0,3)),amount=#rand(10,15); \
 / top layer

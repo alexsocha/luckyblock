@@ -25,11 +25,14 @@ private fun onBreak(
     world: MCWorld,
     player: MCPlayerEntity?,
     pos: BlockPos,
+    blockEntity: BlockEntity? = null,
     removedByRedstone: Boolean = false,
 ) {
     if (isClientWorld(world)) return
 
-    val blockEntityData = (world.getBlockEntity(pos) as? LuckyBlockEntity?)?.data
+    // block is already removed when a player breaks it
+    val blockEntityWithDefault = blockEntity ?: world.getBlockEntity(pos)
+    val blockEntityData = (blockEntityWithDefault as? LuckyBlockEntity?)?.data
     world.removeBlock(pos, false)
     world.removeBlockEntity(pos)
 
@@ -71,7 +74,7 @@ class LuckyBlock : BaseEntityBlock(Properties.of()
         stack: MCItemStack
     ) {
         super.playerDestroy(world, player, pos, state, blockEntity, stack)
-        onBreak(this, world, player, pos)
+        onBreak(this, world, player, pos, blockEntity)
     }
 
     override fun use(

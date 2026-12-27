@@ -25,7 +25,7 @@ kotlin {
                 // todo: separate common and JVM tests when mockk adds multiplatform support
                 // implementation("io.mockk:mockk-common:1.+")
                 implementation(kotlin("test-junit"))
-                implementation("io.mockk:mockk:1.+")
+                implementation("io.mockk:mockk:1.13.3")
             }
         }
     }

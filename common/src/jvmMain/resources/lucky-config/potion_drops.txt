@@ -95,7 +95,7 @@ group(
 / fire + lava
 group(
     type=block,ID=fire,posOffset=#circleOffset(0,3),amount=50;
-    type=block,ID=flowing_lava;type=particle,ID=splashpotion,potion=fire_resistance
+    type=block,ID=lava;type=particle,ID=splashpotion,potion=fire_resistance
 )@luck=-2
 
 / blindness + slowness
